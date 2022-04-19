@@ -5,4 +5,5 @@ Tricky issues when building any serious application with Bluez:
 * A read charaacteristic is followed by a PropertyChanged
 * The read/write options are not what you expect
 * blocking version async calls, making agents work
-* 
+* startNotify and attribute caching
+* dbus object lifecycle
