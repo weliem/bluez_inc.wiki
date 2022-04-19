@@ -7,3 +7,4 @@ Tricky issues when building any serious application with Bluez:
 * blocking version async calls, making agents work
 * startNotify and attribute caching
 * dbus object lifecycle
+* when multiple applications do BLE at the same time
