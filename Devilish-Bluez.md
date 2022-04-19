@@ -10,4 +10,6 @@ Tricky issues when building any serious application with Bluez:
 * when multiple applications do BLE at the same time
 * being a peripheral and central at the same time gives problems
 * don't add the CCCD when you make your own notifiable characteristic
+* doing a notification means a broadcast to all centrals, you cannot notify a specific central
 * 
+
