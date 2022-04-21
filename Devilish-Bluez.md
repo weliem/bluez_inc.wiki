@@ -22,9 +22,17 @@ Lastly, how do you know you are scanning? The adapter has a property `Discoverin
 * Application A will keep on receiving InterfaceAdded/PropertyChanged signals if it remained subscribed to those.
 * Application B calls StopDiscovery and since it had the last session, the adapter will not stop discovery
 
+On top of that we have to understand discovery filters! Each application can set its own discovery filters. Bluez 'merges' those filters so that all devices are discovered. Since the adapter is a shared resource, merging discovery filters will lead to a widening of the filter critera:
+* Application A sets a filter for UUID 1
+* Application B sets a filter for UUID 2
+* Bluez will not allow results that match either UUID 1 or UUID 2
+* All applications will receive signals matching either filter.
+
+Still think discovery is easy?
+
 In BINC I implemented the following logic:
-- My app listens to 'interface-added' signals for the adapter and 'properties-change' for devices
-- My app sets a discovery filter with some service UUIDs. My app stores a copy of the filter for later checks.
+- The adapter class listens to 'interface-added' signals for the adapter and 'properties-change' for devices
+- The adapter class sets a discovery filter with some service UUIDs. It stores a copy of the filter for later checks.
 - When the method call 'StartDiscovery' succeeds, assume we have a 'session'. Ignore the adapter property 'discovering'.
 - If we don't have a session, then ignore all 'interface-added' signals.
 - If we don't have a session, then ignore all 'properties-change' signals from unconnected devices.
@@ -43,8 +51,10 @@ In BINC I implemented the following logic:
 
 
 
-* Discovery is really hard
-* Determining whether a peripheral or central connected....and whether it is for you!
+## An interface has been added, is it a peripheral or a central?
+
+## Notifications and attribute caching
+
 * A read characteristic is followed by a PropertyChanged
 * The read/write options are not what you expect especially making peripherhal (e.g. Flags don't appear, are ignored)
 * blocking version async calls, making agents work
