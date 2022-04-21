@@ -10,7 +10,7 @@ Discovery is one of the most complex things in Bluez. This is ironic because thi
 
 Ok, that may seem not so bad; just listen to InterfaceAdded and PropertiesChanged signals and we are done, right? WRONG!
 
-The problem is that InterfaceAdded and PropertyChanged are broadcasted to anybody that is using Bluez on your system. So if there is another app doing BLE as well, you will receive signals from that app as well. You can't say in Bluez 'only give me signals for things that my application did'. The signals are system wide and they are undirected broadcasts. So you need to deal with this in your code and know whether you are scanning and how to interpret the signals you receive.
+The problem is that InterfaceAdded and PropertyChanged are broadcasted to anybody that is using Bluez on your system. So if there is another app doing BLE as well, you will receive signals 'caused' by that app as well. You can't say in Bluez 'only give me signals for things that my application did'. The signals are system wide and they are undirected broadcasts. So you need to deal with this in your code and know whether you are scanning and how to interpret the signals you receive.
 
 The Next problem is that not every PropertyChanged signal is the result of a discovery. Once you connect to device you will also receive lots of PropertyChanged signals. So if you have an application that connects to various devices while scanning for more devices, you will need some logic to see which PropertyChanged signals are because of the discovery and which ones are because of connected devices.  Good luck with that...
 
