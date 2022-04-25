@@ -3,4 +3,4 @@
 * MPow BH456A, BLE 5.0, Realtek 8761b, 0bda:8771, works on Ubuntu 21.10
 * Asus BT500, BLE 5.0, Realtek 8761bu, 0b05:190e, works on Ubuntu 21.10
 * LogiLink BT00015, BLE 4.0, CSR8510 A10, 0a12:0001, class 1, works on Ubuntu 20.04
-* Plugable USB-BT4LE, BLE 4.0, Broadcom , 0a5c:21e8, works on Ubuntu 20.04
+* Plugable USB-BT4LE, BLE 4.0, Broadcom BCM20702A1, 0a5c:21e8, works on Ubuntu 20.04
