@@ -41,24 +41,25 @@ In BINC I implemented the following logic:
 - If we have a session and get a 'properties-changed' signal, we check a bunch of conditions to see if it is a discovery result: 1) must be for a disconnected device, 2) must match the scan filter, 3) the property must be RSSI, ServiceData or ManufacturerData (as those are the only properties that can change during a discovery). If all conditions are satisfied, it is a valid discovery result.
 - When we call 'StopDiscovery' and succeeds, we assume the session is stopped.
 
-
-
-
-
-
-
-
-
-
+To summarize, dealing with a discovery session is very complicated, especially if you want to make it rocksolid and take into account that other apps on your computer might also be doing BLE.
 
 ## An interface has been added, is it a peripheral or a central?
+When you start a discovery, Bluez will add new devices to the dbus and emit the InterfaceAdded signal. However, that is not the only reason an InterfaceAdded signal is sent. If your application acts as a peripheral and a external central connects to you, that device is also added to the dbus and an InterfaceAdded signal is sent. So how do you know if the InterfaceAdded signal is for a remote peripheral or a remote central? 
+
+Well, there is not property to indicate if a device is acting as a peripheral or central. The only thing possible is to use heuristics to determine if it is a central or not. A central has some uniqueness to it:
+- It doesn't have a RSSI value, because it connected straight away and wasn't scanned.
+- It also doesn't have any other properties you normally find by scanning like a service UUID or manufacturer data.
+
+So by setting up some checks you can try to figure out if it was a central or not. Not ideal....
 
 ## Notifications and attribute caching
+Bluez aggressively caches attribute values, i.e. the value of characteristic or descriptor. According to the Bluetooth standard this should only be done for bonded devices, but Bluez does it for non-bonded devices as well. This is problematic. For example, if you connect to a device, call startNotify on a characteristic, disconnect and immediately connect again, then Bluez will assume that the startNotify is still valid. However, most devices don't support this and need the CCC descriptor to be written again. 
+
+The workaround for this is to immediately remove the device from the DBUS after a disconnect. Then Bluez will 'forget' the state of the descriptor and you can safely use startNotify again to turn on notifications. However, obviously this still doesn't help for bonded devices but the Bluetooth specs say that a device should be able to remember the state. Unfortunately not all devices implement the spec correctly. So it is best to cal stopNotify as soon as you are done with a characteristic.
 
 * A read characteristic is followed by a PropertyChanged
 * The read/write options are not what you expect especially making peripherhal (e.g. Flags don't appear, are ignored)
 * blocking version async calls, making agents work
-* startNotify and attribute caching
 * dbus object lifecycle with bonded and non-bonded devices
 * when multiple applications do BLE at the same time
 * being a peripheral and central at the same time gives problems
