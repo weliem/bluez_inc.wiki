@@ -9,4 +9,4 @@
 * Plugable USB-BT4LE, BLE 4.0, Broadcom 20702 A1, 0a5c:21e8, works on Ubuntu 20.04
 
 ## Recognized but not working
-* Comfast CF-B05, BLE 5.1, Realtek 8761BU, 2550:8761, works on Ubuntu 22.04 (audio only?)
+* Comfast CF-B05, BLE 5.1, Realtek 8761BU, 2550:8761, tested on Ubuntu 22.04
