@@ -57,13 +57,22 @@ Bluez aggressively caches attribute values, i.e. the value of characteristic or 
 
 The workaround for this is to immediately remove the device from the DBUS after a disconnect. Then Bluez will 'forget' the state of the descriptor and you can safely use startNotify again to turn on notifications. However, obviously this still doesn't help for bonded devices but the Bluetooth specs say that a device should be able to remember the state. Unfortunately not all devices implement the spec correctly. So it is best to cal stopNotify as soon as you are done with a characteristic.
 
-* A read characteristic is followed by a PropertyChanged
-* The read/write options are not what you expect especially making peripherhal (e.g. Flags don't appear, are ignored)
-* blocking version async calls, making agents work
-* dbus object lifecycle with bonded and non-bonded devices
-* when multiple applications do BLE at the same time
-* being a peripheral and central at the same time gives problems
-* don't add the CCCD when you make your own notifiable characteristic
-* doing a notification means a broadcast to all centrals, you cannot notify a specific central
-* 
+# Automatically connecting to a known device
+On iOS and Android you can ask the BLE stack to 'automatically connect' to a known device. Internally the BLE stack then scans for the device and when it sees it. In Bluez this is possible for Bluetooth Classic devices like headsets but not for BLE devices. Hence, it means you need to manually keep on scanning to look for devices you are interested in. Not very handy...
+
+# All calls to DBus must be async
+When issuing a call to the DBus you can choose to make a synchronous blocking call or an asynchronous call. Most people start out with doing synchronous calls and even some libraries do this. However, this will get you into trouble sooner or later. The problem is that signals and callbacks will come in on the same thread as you are doing your DBus calls. So if you do a blocking call you cannot handle signals or deal with pairing requests. So the safest is do only asynchronous calls. Alternatively you could do complex thread management to avoid this issue but that is more complex to do.
+
+# You cannot notify to a particular 'central' when implementing a peripheral
+Signals on the DBus are broadcasts and cannot be sent to one particular receiver. So when you are implementing the peripheral role and send a notification or indication, you have to send a 'PropertiesChanged signal'. However, this will then go to all connected centrals and you cannot work around that. Perhaps not the biggest issue when implementing the peripheral role, but it is strange that something this basic is not possible whereas it is perfectly possible on other platforms.
+
+# Documentation is very very very basic
+I have spent a lot of time figuring out how to use Bluez and the DBus apis. I can tell from experience that the documentation is very sparse and only understandable for people that are intimately familiar with the DBus and Bluez. Not only is it sparse it is also incomplete or difficult to understand, e.g.:
+- Try figuring out what the 'trusted' property of a Device is! Let me know if you figure it out as I still don't get it.
+- What on earth is 'pathloss'? Another property of a Device....that is definitely not a BLE thing.
+- According to the documentation there are options for the 'WriteValue' command but some are only relevant when doing the read and others only when receiving the read. Test question: will you receive a value for the 'type' option when handling a WriteValue call (as a peripheral)? 
+- When implementing a peripheral, how do you send a confirmation for a 'write with response' request?
+- It is not very documented anywhere how to implement a peripheral, apart from the explanation that you need to 'register an object hierarchy and implement the 'ObjectManager' interface.
+- ...and so on.
+
 
