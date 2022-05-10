@@ -25,7 +25,7 @@ Lastly, how do you know you are scanning? The adapter has a property `Discoverin
 On top of that we have to understand discovery filters! Each application can set its own discovery filters. Bluez 'merges' those filters so that all devices are discovered. Since the adapter is a shared resource, merging discovery filters will lead to a widening of the filter critera:
 * Application A sets a filter for UUID 1
 * Application B sets a filter for UUID 2
-* Bluez will not allow results that match either UUID 1 or UUID 2
+* Bluez will now allow results that match either UUID 1 or UUID 2
 * All applications will receive signals matching either filter.
 
 Still think discovery is easy?
