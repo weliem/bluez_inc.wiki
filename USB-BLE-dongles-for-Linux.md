@@ -1,5 +1,6 @@
 ## Recommended dongles
 * Edimax BT-8500, BLE 5.0, Realtek 8761BU, 7392:c611, works on Ubuntu 21.10
+* Ugreen CM390, BLE 5.0, Realtek 8761BUV, 0bda:8771, works on Ubuntu 21.10
 * MPow BH456A, BLE 5.0, Realtek 8761BUV, 0bda:8771, works on Ubuntu 21.10
 * MPow BH519A, BLE 5.1, Realtek 8761BU, 0bda:2550, works on Ubuntu 21.10
 * Asus BT500, BLE 5.1, Realtek 8761BU, 0b05:190e, works on Ubuntu 21.10
