@@ -6,6 +6,7 @@
 * MPow BH456A, BLE 5.1, Realtek 8761BUV, 0bda:8771, tested on Ubuntu 21.10
 * Ugreen CM390, BLE 5.1, Realtek 8761BUV, 0bda:8771, tested on Ubuntu 21.10
 * MPow BH519A, BLE 5.1, Realtek 8761BU, 0bda:2550, tested on Ubuntu 22.04
+* Baseus BA04, BLE 5.1, CSR BR8651, 0a12:0001, tested on Ubuntu 22.04 (no 2M Phy)
 * LogiLink BT00015, BLE 4.0, CSR8510 A10, 0a12:0001, class 1, tested on Ubuntu 20.04
 * Plugable USB-BT4LE, BLE 4.0, Broadcom 20702 A1, 0a5c:21e8, tested on Ubuntu 20.04
 
