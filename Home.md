@@ -19,4 +19,9 @@ Modify /lib/systemd/system/bluetooth.service by changing this line:
 ExecStart=/usr/lib/bluetooth/bluetoothd -P battery
 
 
+# Disable ReverseServiceDiscovery to avoid connections being made to iOS/Android/Other devices
+Try to set ReverseServiceDiscovery = false in the /etc/bluetooth/main.conf file.
+
+When ReverseServiceDiscovery is enabled, BlueZ (acting as a peripheral) attempts to read characteristics from the Android/iOS device (acting as a central). However, certain characteristics, such as battery level, require higher security levels, which may trigger a pairing request.
+
 
